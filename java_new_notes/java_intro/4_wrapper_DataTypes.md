@@ -1,20 +1,9 @@
-# Page 3 — Data Members, Methods, Data Types, Wrapper Classes and Type Casting
+# Page 3 —  Data Types, Wrapper Classes and Type Casting
 
-# Part 1 — Data Members, Methods and Data Types
 
 ## 1. What are data members in Java?
 
 Data members are variables declared inside a class but outside its methods and constructors. They store the data related to a class or its objects.
-
-```java
-class Car {
-    String color;
-    String model;
-    static int wheels = 4;
-}
-```
-
-Here, `color` and `model` are data members, but `wheels` is shared.
 
 ### Cross question — What are instance and static data members?
 
@@ -28,26 +17,11 @@ Here, `color` and `model` are data members, but `wheels` is shared.
 
 A method is a block of code that performs a particular task. It can use or change the data of an object.
 
-### Cross question — What is the difference between a data member and a method?
-
-A data member stores data. A method performs a task.
-
-For example, in a `Car` class, `color` stores the car's color and `start()` starts the car.
-
 ---
 
 ## 3. What are data types in Java?
 
 A data type tells Java what kind of value a variable can hold.
-
-For example,
-
-```java
-int age = 25;
-double price = 99.50;
-boolean isActive = true;
-```
-
 Java has two main types of data types.
 
 - Primitive data types
@@ -206,6 +180,13 @@ For example,
 ```java
 Integer number = 10;
 int value = Integer.parseInt("100");
+```
+
+Concept	Example :
+```java
+String to int	Integer.parseInt("10")
+int to Integer	Integer.valueOf(10)
+Integer to int	int y = x;
 ```
 
 ### Cross question — Why can't we use `int` directly in an ArrayList?
