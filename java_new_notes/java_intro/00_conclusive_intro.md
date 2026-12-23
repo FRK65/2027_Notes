@@ -177,14 +177,14 @@ Short questions and answers for revision, from Java fundamentals through inner c
 
 | Question | Simple answer |
 |---|---|
-| What is volatile? | A field modifier that makes writes visible to threads reading the field. |
-| When should we use volatile? | For shared fields such as a flag used to stop a worker. |
+| What is volatile? | Volatile keyword is Used for variables that can be modified by multiple threads simultaneously. It ensures that the most up-to-date value is always used. |
+| When should we use volatile? | The volatile keyword in Java is used primarily in multithreading to ensure that changes to a variable are visible to all threads. It guarantees that when one thread modifies the value of a volatile variable, the updated value is immediately visible to all other threads. |
 | Can volatile be used with static? | Yes. |
 | Can volatile be used with final? | No, not on the same field. |
 | Can volatile be used with transient? | Yes. |
-| Can volatile be used on methods or classes? | No. It applies to fields. |
+| Can volatile be used on methods or classes? | No. It applies to only fields. we can not apply volatile to methods, blocks and classes. |
 | Can a local variable be volatile? | No. |
-| What does atomic mean? | An operation happens as one indivisible action. |
+| What does atomic mean? | An operation happens as one individual action. |
 | Are reads and writes of a volatile field atomic? | Yes. |
 | Is volatile count++ atomic? | No. It reads, adds and writes in separate steps. |
 | What can we use for safe increments? | Synchronization or an atomic class such as AtomicInteger. |
@@ -208,7 +208,7 @@ Short questions and answers for revision, from Java fundamentals through inner c
 | What happens to a transient field after deserialization? | It normally gets its default value, such as 0 or null. |
 | Does the serializable class constructor run on default deserialization? | No. Its field initializers do not run either. |
 | Why use transient? | To skip fields we do not need to save, such as recalculable data. |
-| Can transient be used on methods or classes? | No. It applies to fields. |
+| Can transient be used on methods or classes? | No. It applies to only fields. |
 | Can local variables be transient? | No. |
 | Can static and transient be used together? | Yes, but static fields are already skipped by default. |
 | Can transient and volatile be used together? | Yes. One affects serialization and the other visibility. |
