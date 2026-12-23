@@ -159,6 +159,7 @@ Short questions and answers for revision, from Java fundamentals through inner c
 | Can we overload a final method? | Yes, with different parameters. |
 | What is a final class? | A final class cannot be subclassed. This is useful when you want to prevent inheritance for security or design reasons. A class that cannot be extended. |
 | Can we create a final class object? | Yes. |
+| Example of final class | The String class is final, so we cannot extend it. It belongs to the java.lang package, so we do not need to import it. |
 | Can an abstract class be final? | No. because abstract classes are made for subclass/inheritance so No. |
 | Can an interface be final? | No. Interface is like abstract class so No|
 | Can an interface default method be final? |  No! In Java, an interface default method cannot be declared final. |
