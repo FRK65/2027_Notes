@@ -1,10 +1,6 @@
-# Page 10 — String, StringBuilder, StringBuffer and CharSequence in Java
+# String, StringBuilder, StringBuffer and CharSequence in Java
 
-I've checked all three of your notes, combined repeated questions, corrected incorrect concepts, and added important interview cross questions.
-
-The answers use simple language that you can speak directly in an interview.
-
-# Part 1 — String Basics
+# String Basics
 
 ## 1. What is a String in Java?
 
@@ -31,15 +27,8 @@ It belongs to the `java.lang` package, so we do not need to import it.
 ```java
 String name = "Rahul";
 
-System.out.println(name.length());
+System.out.println(name.length()); // output is 5
 ```
-
-Output
-
-```text
-5
-```
-
 ### Cross question — Is the String class final?
 
 Yes. The String class is final, so we cannot extend it.
@@ -50,7 +39,7 @@ Yes. The String class is final, so we cannot extend it.
 
 ---
 
-## 3. How can we create a String in Java?
+## 3. How we can create a String in Java?
 
 We commonly create a String in two ways.
 
@@ -111,16 +100,22 @@ String s = "Hello";
 
 s = s + " World";
 
-System.out.println(s);
+System.out.println(s); 
+//output : Hello World
 ```
-
-Output
-
-```text
-Hello World
-```
-
 Here, the original `"Hello"` object has not changed. The variable `s` now refers to a String containing `"Hello World"`.
+and 
+
+```java
+String s = "java";
+
+ s.concat(" World");
+
+System.out.println(s); 
+//output : java only because java world is different string
+```
+Here, the original `"java"` object has not changed. The variable `s` refering same java String you have to assign it after concat if you want java world
+
 
 ### Cross question — Can we change a String in Java?
 
@@ -210,8 +205,7 @@ Some methods can also return the same String object when no change is needed.
 
 ## 7. What is the String Pool in Java?
 
-The String Pool is a place where Java keeps shared String objects.
-
+In Java, String Pool is a special memory area where Java stores and reuses String literals to save memory.
 When we use the same string literal more than once, Java can reuse the same object.
 
 ```java
@@ -239,6 +233,7 @@ If many variables use the same string literal, they can share one String object.
 
 ## 8. Where is the String Pool stored?
 
+String Pool is a special area maintained inside the Java Heap memory.
 In modern Java implementations such as HotSpot, pooled String objects are stored in the heap.
 
 Both pooled Strings and Strings created using `new` are heap objects in the usual JVM memory model.
