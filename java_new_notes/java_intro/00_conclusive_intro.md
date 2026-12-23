@@ -96,21 +96,21 @@ Short questions and answers for revision, from Java fundamentals through inner c
 | What is a default constructor? | The constructor that Java provides when we dont write constructor. |
 | Does Java provide a default constructor if we write one? | No. |
 | What is a parameterized constructor? | A constructor that takes values as arguments. |
-| What is constructor overloading? | Having constructors with different parameter lists in one class. |
+| What is constructor overloading? | Having one or more constructors with different parameter lists in one class. |
 | Can a constructor be static, final or abstract? | No. |
 | Does Java have destructors? | Java has garbage collection for memory and no C++ style destructor. |
 | What is finalize()? | An old cleanup method. It is unreliable and deprecated for removal. |
 | What is this? | The current object. |
 | Why use this.name = name? | It assigns the parameter to the current object's field. |
 | What is this()? | A call to another constructor in the same class. |
-| What is super? | It lets us access accessible parent class members. |
+| What is super? | It lets us access accessible parent class members. If child and parent class have same name data memeber so we called them as "super.color" and "this.color"|
 | What is super()? | A call to a parent class constructor. |
 | What is constructor chaining? | One constructor calls another using this() or super(). |
 | Can this() and super() both be called directly in one constructor? | No. Only one direct constructor call is allowed. |
 | What if we write neither this() nor super()? | Java normally adds super(). The parent needs an accessible no-argument constructor. |
 | Must this() or super() be first? | Traditionally yes. Java 25 allows certain statements before the call under restrictions. |
 | Are constructors inherited? | No. |
-| Can an abstract class have a constructor? | Yes. It runs during creation of a subclass object. |
+| Can an abstract class have a constructor? | Yes abstract class can have constructor. It runs during creation of a subclass object. |
 | What are access modifiers? | They control where a class or member can be accessed. |
 | What is public? | Accessible from other classes when the declaring class is accessible. |
 | What is private? | Accessible within the declaring class and its enclosing or nested class group. |
@@ -118,25 +118,25 @@ Short questions and answers for revision, from Java fundamentals through inner c
 | What is default access? | With no access modifier, a member is accessible in the same package. |
 | Is default an access keyword we write? | No. We leave out the modifier. |
 | What does synchronized do? | It uses a lock so only one thread at a time can hold that lock. |
-| What does volatile do? | It makes writes to a field visible to threads reading it. |
-| What does transient do? | It skips a field during default Java object serialization. |
+| What does volatile do? | volatile is a keyword used with variables in multithreading to ensure that changes made by one thread are visible to other threads. |
+| What does transient do? | transient is a keyword used to prevent a variable from being serialized. It skips a field during default Java object serialization. |
 
 ## Page 5 — Static
 
 | Question | Simple answer |
 |---|---|
-| What is static? | It makes a member belong to the class. |
-| What is a static variable? | A class variable shared by objects of that class. |
+| What is static? | The static keyword in Java used to define class-level members (variables, methods, blocks, etc.) that are shared by all instances of the class rather than tied to individual objects. |
+| What is a static variable? | A static variable is shared by all instances of the class. It is initialized only once when the class is loaded into memory and is common for all objects of that class. |
 | How should we access a static variable? | Use the class name, such as Student.college. |
 | What is a static method? | A method we can call using the class name without creating an object. |
 | Can a static method access instance fields directly? | No. It needs an object. |
 | Can an instance method access static fields? | Yes. |
 | Can we use this in a static method? | No. There is no current object. |
-| Can static methods be overridden? | No. A matching subclass static method hides the parent method. |
+| Can static methods be overridden? | No, static methods cannot be overridden because they are bound to the class rather than to an instance of the class. When you declare a static method in a subclass with the same signature as a static method in the superclass, it is considered method hiding (not overriding). |
 | Can static methods be overloaded? | Yes, with different parameter lists. |
 | What is a static block? | Code that runs once when the class is initialized. |
 | Can we have multiple static blocks? | Yes. They run in source order during initialization. |
-| What is a static nested class? | A nested class that needs no outer object. |
+| What is a static nested class? | A static nested class is not associated with an instance of the outer class. It can only access static members of the outer class. |
 | Can a top-level class be static? | No. |
 | Can an abstract nested class be static? | Yes. |
 | Can an interface have static methods? | Yes. |
@@ -150,25 +150,28 @@ Short questions and answers for revision, from Java fundamentals through inner c
 
 | Question | Simple answer |
 |---|---|
-| What is final? | It limits reassignment, overriding or inheritance depending on where we use it. |
+| What is final? | The final keyword in Java ensures immutability and prevents modification in various contexts (variables, methods, classes). |
 | What is a final variable? | A variable that can be assigned only once. |
 | Can a final instance field be set in a constructor? | Yes, if it has not already been assigned. |
-| Can final references change objects? | A final reference cannot be reassigned, but a mutable object can still change. |
-| Can we change elements of a final array? | Yes. We cannot assign a different array to the final variable. |
-| What is a final method? | A method a child class cannot override. |
+| Can final references change objects? | A final reference cannot be reassigned, but a mutable object can still change. If a reference type variable is declared final, the reference itself cannot be changed to point to another object, but the object that the reference points to can still be modified (if mutable). |
+| Can we change elements of a final array? | Yes! In Java, we can change the elements of a final array, but we cannot assign a new array to that variable. |
+| What is a final method? | A final method cannot be overridden by subclasses.It Prevent Method Overriding |
 | Can we overload a final method? | Yes, with different parameters. |
-| What is a final class? | A class that cannot be extended. |
+| What is a final class? | A final class cannot be subclassed. This is useful when you want to prevent inheritance for security or design reasons. A class that cannot be extended. |
 | Can we create a final class object? | Yes. |
-| Can an abstract class be final? | No. |
-| Can an interface be final? | No. |
-| Can an interface default method be final? | No. |
+| Can an abstract class be final? | No. because abstract classes are made for subclass/inheritance so No. |
+| Can an interface be final? | No. Interface is like abstract class so No|
+| Can an interface default method be final? |  No! In Java, an interface default method cannot be declared final. |
 | What is static final? | A shared field that can be assigned once. |
-| Can final and volatile be used on the same field? | No. |
+| Can final and volatile be used on the same field? | No. Java does not allow a field to be declared both final and volatile. A final field cannot be reassigned after initialization, whereas volatile is intended for fields whose values may be updated and whose changes must be visible across threads. |
 | Can final and transient be used together? | Yes. The field is skipped in default serialization. |
 | Can a method be final and synchronized? | Yes. It cannot be overridden and uses a lock. |
 | Does final make an object thread safe? | Not by itself. The object's data may still change. |
-| Can a constructor be final? | No. |
-| What is final vs finally vs finalize()? | Final limits changes, finally is a cleanup block, and finalize() is an old cleanup method. |
+| Can a constructor be final? | No, a constructor cannot be declared final in Java because constructors are not inherited and cannot be overridden. The final keyword is used to prevent method overriding, so it does not apply to constructors. |
+| What is final vs finally vs finalize()? | Final limits changes, finally is a cleanup block, and finalize() is an old cleanup method. **final** is a keyword used to restrict modification of variables, overriding of methods, and inheritance of classes. **finall**y is a block used in exception handling that generally executes whether an exception occurs or not. **finalize()** is a deprecated method associated with garbage collection that was intended to run before an object was reclaimed.
+|
+
+
 
 ## Page 7 — Volatile
 
