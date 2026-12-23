@@ -6,29 +6,29 @@ Short questions and answers for revision, from Java fundamentals through inner c
 
 | Question | Simple answer |
 |---|---|
-| What is Java? | A high-level programming language that supports object-oriented programming. |
-| What is WORA? | Write Once, Run Anywhere. Compatible Java bytecode can run on different platforms. |
-| Why is Java platform-independent? | The compiler produces bytecode that can run on compatible JVMs on different systems. |
+| What is Java? | Java is a high-level, object-oriented programming language designed to be platform-independent. |
+| What is WORA? | WORA is a principle that allows Java code to be written once and run on any device or operating system without modification. |
+| Why is Java platform-independent? | The javac compiler produces the bytecode that can run on compatible JVMs on different systems. |
 | Why is the JVM platform-dependent? | Each JVM is built for a particular operating system and processor architecture. |
 | What is JDK? | Java Development Kit. It provides tools to compile and run Java programs. |
 | What is JRE? | Java Runtime Environment. It provides the JVM and libraries needed to run Java programs. Modern JDKs include runtime components. |
 | What is JVM? | Java Virtual Machine. It runs bytecode and manages runtime tasks such as object memory. |
 | What is source code? | The Java code we write in a `.java` file. |
 | What is bytecode? | JVM instructions usually stored in a `.class` file. |
-| What is machine code? | Instructions a processor can execute directly. |
+| What is machine code? | Instructions a processor can execute directly. Machine Code is the low-level code that is directly executed by the CPU. Platform-dependent (specific to CPU architecture). Can be directly executed by the CPU. Not portable. Very fast, as it is executed directly by the CPU. |
 | What does `javac` do? | It compiles Java source code into class files. |
 | What does `java Hello` do? | The Java launcher starts the runtime, which loads the class and invokes its eligible main method. |
 | How does a Java program run? | Write `Hello.java`, compile with `javac Hello.java`, then run with `java Hello`. |
-| Is Java compiled or interpreted? | Source is compiled to bytecode. A typical JVM can interpret it and JIT-compile some code. |
+| Is Java compiled or interpreted? |  The Java compiler converts source code into bytecode. And The JVM can interpret this bytecode and use a JIT compiler to convert frequently executed code into native machine code. |
 | What is JIT? | Just-In-Time compilation turns bytecode into native machine code while the program runs. |
 | What is a class loader? | It loads class definitions into the JVM. |
-| What are the common built-in class loaders? | Bootstrap, Platform and Application. Older Java used an Extension loader. |
+| What are the common built-in class loaders? | **Bootstrap, Platform and Application.** Older Java used an Extension loader. |
 | What is garbage collection? | The JVM reclaims heap memory used by objects that are no longer reachable. |
-| Can Java have memory leaks? | Yes. Unneeded objects can remain reachable through references. |
+| Can Java have memory leaks? | Yes. Un-needed objects can remain reachable through references. |
 | What is the heap? | The memory area where objects and arrays are generally stored. |
 | What is a Java stack? | Each thread has a stack that holds frames for its method calls. |
 | Is Java purely object-oriented? | No. It also has primitive types such as `int` and `boolean`. |
-| How is Java different from C++? | Java typically runs bytecode on a JVM and uses garbage collection. C++ typically compiles to native code and supports RAII and manual memory management. |
+| How is Java different from C++? | Java typically runs bytecode on a JVM and uses garbage collection. C++ typically compiles to native machine code and supports RAII and manual memory management. |
 | Can newer class files run on an older JVM? | Only if the JVM supports their class-file version. Otherwise it can throw `UnsupportedClassVersionError`. |
 | How do we check Java versions? | Run `java -version` and `javac -version`. |
 
@@ -36,7 +36,7 @@ Short questions and answers for revision, from Java fundamentals through inner c
 
 | Question | Simple answer |
 |---|---|
-| What is a class? | A blueprint that defines the fields and methods of objects. |
+| What is a class? | A class is a blueprint that defines the structure and behavior of objects.  |
 | What is an object? | An instance of a class. |
 | What is the state of an object? | The current values of its fields. |
 | What is the behaviour of an object? | The actions it performs through methods. |
@@ -49,8 +49,8 @@ Short questions and answers for revision, from Java fundamentals through inner c
 | Can we rename `args`? | Yes. It is a parameter name. |
 | Can we leave `args` unused? | Yes. |
 | Can we use `String... args`? | Yes. It works for traditional main too. |
-| Can a class have no main method? | Yes. It can be used by other classes. |
-| Can an abstract class have a static main? | Yes. A static method does not need an object. |
+| Can a class have no main method? | Yes. The class can be used by other classes. |
+| Can an abstract class have a static main? | Yes. abstract class can not be instantiated directly (with new keyword), it designed to be inherited by other subclasses. A static method does not need an object. |
 | Can a final class have a main method? | Yes. |
 | What if we rename main to main1? | That method is not an entry point. |
 | Must main always be public and static? | Traditional main uses both. Java 25 also supports eligible instance and no-argument main methods. |
@@ -61,39 +61,39 @@ Short questions and answers for revision, from Java fundamentals through inner c
 |---|---|
 | What is a data member? | A field declared in a class that stores data. |
 | What is a method? | A block of code that performs a task. |
-| What is an instance field? | A field each object has its own value for. |
+| What is an instance field? | A field is declared as class data member. Each object has its own value for its data member |
 | What is a static field? | A field shared by the class rather than stored separately for each object. |
 | What is a data type? | It tells Java what kind of value a variable can hold. |
 | What are the 8 primitive types? | `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`. |
-| What is a reference type? | A type whose variables hold references to objects or null. |
+| What is a reference type? | A type whose variables holds 'references to objects' or null. |
 | What is `null`? | A reference that points to no object. |
 | Can a primitive be null? | No. A wrapper reference can be null. |
 | What are default field values? | Numbers get zero, boolean gets false, char gets `'\u0000'` and references get null. |
-| Do local variables get default values? | No. Assign a value before reading them. |
-| What is a wrapper class? | The object form of a primitive type. |
+| Do local variables get default values? | No. Assign a value before reading them else we got compile error |
+| What is a wrapper class? | The Object form of a primitive type. |
 | What are the 8 wrappers? | Byte, Short, Integer, Long, Float, Double, Character, Boolean. |
-| Why use wrappers? | Collections such as ArrayList need reference types, and wrappers provide useful methods. |
-| What is autoboxing? | Java automatically converts a primitive to its wrapper, as in `Integer x = 10`. |
-| What is unboxing? | Java gets the primitive value from a wrapper, as in `int y = x`. |
+| Why use wrappers? | Collections such as ArrayList and other needs reference types, and wrappers class provide useful methods. |
+| What is autoboxing? | Java automatically converts a primitive to its wrapper, as in `Integer x = 10` (small int to Big Integer))|
+| What is unboxing? | Java gets the primitive value from a wrapper, as in `int y = x`. (Big Integer to small int)|
 | What if we unbox null? | Java throws NullPointerException. |
-| What is parseInt vs valueOf? | Integer.parseInt returns an int; Integer.valueOf returns an Integer. |
+| What is parseInt vs valueOf? | Integer.parseInt returns an small int; Integer.valueOf returns an Integer. |
 | What is widening? | An allowed conversion such as int to double, usually done automatically. |
 | Can widening lose precision? | Yes, for example int to float. |
 | What is narrowing? | Converting to a type that may lose information, often using a cast. |
 | What does (int) 10.99 produce? | 10. The fractional part is removed. |
 | Can boolean be cast to int? | No. |
-| What is upcasting? | Using a parent type reference for a child object. |
-| What is downcasting? | Casting a reference to a child type. An incompatible object can cause ClassCastException. |
+| What is upcasting? | Using a parent type reference for a child object. Parent p = new Child(); |
+| What is downcasting? | Casting a reference to a child type. An incompatible object can cause ClassCastException. Child ch = (Child) new Papa() |
 
 ## Page 4 — Constructors, this, super and Access
 
 | Question | Simple answer |
 |---|---|
-| What is a constructor? | A special part of a class that sets up a new object. |
-| What are its properties? | Same name as the class, no return type, and it runs during object creation. |
+| What is a constructor? | A constructor is a special method used to initialize objects. It is called when an object is created. |
+| What are its properties? | Same name as the class name, no return type, and it runs during object creation when object created using new keyword |
 | What if we write void before the class name? | It becomes a method, not a constructor. |
 | What is a no-argument constructor? | A constructor that takes no arguments. |
-| What is a default constructor? | The constructor Java provides when we write no constructor. |
+| What is a default constructor? | The constructor that Java provides when we dont write constructor. |
 | Does Java provide a default constructor if we write one? | No. |
 | What is a parameterized constructor? | A constructor that takes values as arguments. |
 | What is constructor overloading? | Having constructors with different parameter lists in one class. |
